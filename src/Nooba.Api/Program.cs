@@ -40,15 +40,25 @@ builder.Services.AddDbContext<NoobaDbContext>(options =>
     }
 });
 
-var allowedOrigins = (Environment.GetEnvironmentVariable("FRONTEND_URL") ?? "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5175,http://127.0.0.1:5175")
+var defaultOrigins = new[]
+{
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5175",
+    "http://127.0.0.1:5175",
+    "https://nooba-mobile-frontend.vercel.app"
+};
+var envOrigins = (Environment.GetEnvironmentVariable("FRONTEND_URL") ?? string.Empty)
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var allowedOrigins = defaultOrigins.Concat(envOrigins).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
         policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
-              .AllowAnyMethod());
+              .AllowAnyMethod()
+              .AllowCredentials());
 });
 
 var app = builder.Build();

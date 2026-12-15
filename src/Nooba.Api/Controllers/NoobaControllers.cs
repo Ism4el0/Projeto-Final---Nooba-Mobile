@@ -189,3 +189,102 @@ public class PreparosController(NoobaDbContext db) : ControllerBase
         return Ok(await query.OrderBy(p => p.Nome).ToListAsync());
     }
 }
+
+public record LoginRequest(string Login, string? Senha);
+
+[ApiController]
+[Route("api")]
+public class PortalCompatController(NoobaDbContext db) : ControllerBase
+{
+    private const string SessionCookie = "nooba_demo_session";
+
+    /// <summary>Autentica paciente de demonstração cadastrado no banco (ex.: login demo.nooba).</summary>
+    [HttpPost("auth/login")]
+    public async Task<IActionResult> Login([FromBody] LoginRequest input)
+    {
+        var login = input.Login?.Trim();
+        if (string.IsNullOrWhiteSpace(login))
+            return BadRequest(new { error = "Informe o login." });
+
+        var paciente = await db.Pacientes.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Login.ToLower() == login.ToLower())
+            ?? await db.Pacientes.AsNoTracking().OrderBy(p => p.Id).FirstOrDefaultAsync();
+
+        if (paciente is null)
+            return Unauthorized(new { error = "Nenhum paciente de demonstração cadastrado." });
+
+        Response.Cookies.Append(SessionCookie, paciente.Id.ToString(), new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None,
+            Expires = DateTimeOffset.UtcNow.AddHours(4)
+        });
+
+        return Ok(new { patient = MapPatient(paciente) });
+    }
+
+    /// <summary>Retorna o paciente da sessão atual.</summary>
+    [HttpGet("auth/me")]
+    public async Task<IActionResult> Me()
+    {
+        if (!Request.Cookies.TryGetValue(SessionCookie, out var rawId) || !int.TryParse(rawId, out var id))
+            return Unauthorized(new { error = "Sessão não iniciada." });
+
+        var paciente = await db.Pacientes.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
+        if (paciente is null) return Unauthorized(new { error = "Sessão inválida." });
+
+        return Ok(new { patient = MapPatient(paciente) });
+    }
+
+    /// <summary>Encerra a sessão de demonstração.</summary>
+    [HttpPost("auth/logout")]
+    public IActionResult Logout()
+    {
+        Response.Cookies.Delete(SessionCookie, new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.None
+        });
+        return NoContent();
+    }
+
+    /// <summary>Lista resultados do paciente logado no formato consumido pelo frontend PWA.</summary>
+    [HttpGet("results")]
+    public async Task<IActionResult> Results()
+    {
+        if (!Request.Cookies.TryGetValue(SessionCookie, out var rawId) || !int.TryParse(rawId, out var id))
+            return Unauthorized(new { error = "Sessão não iniciada." });
+
+        var items = await db.Laudos.AsNoTracking()
+            .Where(l => l.PacienteId == id)
+            .OrderByDescending(l => l.Id)
+            .Select(l => new
+            {
+                id = l.Id,
+                procedimento = l.Procedimento,
+                data = l.DataExame,
+                status = l.Status,
+                statusDescricao = l.StatusDescricao,
+                temPdf = l.TemPdf,
+                podeConsultarDocx = l.PodeConsultarDocx
+            })
+            .ToListAsync();
+
+        return Ok(new { results = items });
+    }
+
+    private static object MapPatient(Paciente p) => new
+    {
+        id = p.Id,
+        id_paciente = p.Id,
+        nome = p.Nome,
+        email = p.Email,
+        cpf = p.CpfMascarado,
+        convenio = string.IsNullOrWhiteSpace(p.ConvenioNome)
+            ? null
+            : new { nome = p.ConvenioNome, plano = p.ConvenioPlano, carteirinha = p.Carteirinha }
+    };
+}
+
