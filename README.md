@@ -6,6 +6,14 @@ Aplicação web/mobile do **NOOBA (Núcleo de Otorrino da Bahia)** composta por 
 
 ---
 
+## Ambiente de Produção (Online)
+
+- **API em produção (Render):** `https://nooba-mobile-api.onrender.com`
+- **Documentação interativa (Swagger):** `https://nooba-mobile-api.onrender.com/swagger`
+- **Healthcheck (API + PostgreSQL Supabase):** `https://nooba-mobile-api.onrender.com/api/health`
+
+---
+
 ## Tecnologias Utilizadas
 
 ### Backend (`src/Nooba.Api`)
