@@ -275,6 +275,22 @@ public class PortalCompatController(NoobaDbContext db) : ControllerBase
         return Ok(new { results = items });
     }
 
+    /// <summary>Retorna URL segura de demonstração para visualização de laudo pronto.</summary>
+    [HttpGet("results/{id:int}/link")]
+    public async Task<IActionResult> ResultLink(int id)
+    {
+        if (!Request.Cookies.TryGetValue(SessionCookie, out var rawId) || !int.TryParse(rawId, out var pacienteId))
+            return Unauthorized(new { error = "Sessão não iniciada." });
+
+        var laudo = await db.Laudos.AsNoTracking()
+            .FirstOrDefaultAsync(l => l.Id == id && l.PacienteId == pacienteId);
+        if (laudo is null) return NotFound(new { error = "Laudo não encontrado." });
+        if (laudo.Status != "ready" || (!laudo.TemPdf && !laudo.PodeConsultarDocx))
+            return Conflict(new { error = "Documento ainda não disponível." });
+
+        return Ok(new { url = "https://nooba-mobile-frontend.vercel.app/laudo-demonstracao.pdf" });
+    }
+
     private static object MapPatient(Paciente p) => new
     {
         id = p.Id,

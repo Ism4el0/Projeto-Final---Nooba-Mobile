@@ -58,6 +58,7 @@ export function validateReportUrl(value: string): string {
   const url = new URL(value)
   const denied = () => new Error('Endereço de laudo não permitido.')
   if (url.protocol !== 'https:' || url.username || url.password || url.port) throw denied()
+  if (typeof window !== 'undefined' && url.origin === window.location.origin && url.pathname.endsWith('.pdf')) return url.href
   if (['api.klingo.app', 'api-relatorio.klingo.app'].includes(url.hostname)) return url.href
   if (url.hostname !== 'view.officeapps.live.com' || url.pathname !== '/op/view.aspx' ||
     url.hash || url.searchParams.getAll('src').length !== 1) throw denied()
