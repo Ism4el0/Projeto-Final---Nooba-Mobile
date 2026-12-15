@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using Nooba.Api.Models;
 
 namespace Nooba.Api.Data;
@@ -39,6 +41,18 @@ public class NoobaDbContext(DbContextOptions<NoobaDbContext> options) : DbContex
     public static async Task SeedAsync(NoobaDbContext db)
     {
         await db.Database.EnsureCreatedAsync();
+
+        // Em bancos gerenciados como Supabase, schemas internos já existem e EnsureCreatedAsync
+        // não cria as tabelas do modelo. Criamos explicitamente se "Pacientes" ainda não existir.
+        try
+        {
+            await db.Pacientes.AnyAsync();
+        }
+        catch
+        {
+            var creator = db.Database.GetService<IRelationalDatabaseCreator>();
+            await creator.CreateTablesAsync();
+        }
 
         if (!await db.Pacientes.AnyAsync())
         {
