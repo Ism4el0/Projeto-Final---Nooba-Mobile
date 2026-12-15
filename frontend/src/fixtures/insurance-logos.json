@@ -1,0 +1,252 @@
+{
+    "operators":  [
+                      {
+                          "name":  "Particular",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "ALLIANZ",
+                          "status":  "imported",
+                          "file":  "operadora-2.png"
+                      },
+                      {
+                          "name":  "AMIL",
+                          "status":  "imported",
+                          "file":  "operadora-3.png"
+                      },
+                      {
+                          "name":  "ASFEB",
+                          "status":  "imported",
+                          "file":  "operadora-6.png"
+                      },
+                      {
+                          "name":  "ASSEFAZ",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "ATITUDE SAUDE",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "BLUE SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-49.jpg"
+                      },
+                      {
+                          "name":  "BRADESCO OPERADORA DE PLANOS",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "BRADESCO SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-8.png"
+                      },
+                      {
+                          "name":  "BRASIL SAUDE - PLANO",
+                          "status":  "imported",
+                          "file":  "operadora-48.jpg"
+                      },
+                      {
+                          "name":  "CAMED",
+                          "status":  "imported",
+                          "file":  "operadora-11.png"
+                      },
+                      {
+                          "name":  "CAPESAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-4.jpg"
+                      },
+                      {
+                          "name":  "CARE PLUS MEDICINA ASSISTENCIAL LTDA",
+                          "status":  "imported",
+                          "file":  "operadora-54.png"
+                      },
+                      {
+                          "name":  "CASSI",
+                          "status":  "imported",
+                          "file":  "operadora-9.png"
+                      },
+                      {
+                          "name":  "CENTRAL NACIONAL UNIMED",
+                          "status":  "imported",
+                          "file":  "operadora-14.png"
+                      },
+                      {
+                          "name":  "CLARO AS",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "CLIVALE MULTBENEFICIOS",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "CLUB SAUDE",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "COMANDO DA AERONAUTICA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "FACHESF",
+                          "status":  "imported",
+                          "file":  "operadora-17.png"
+                      },
+                      {
+                          "name":  "GAMA SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-20.jpg"
+                      },
+                      {
+                          "name":  "GEAP",
+                          "status":  "imported",
+                          "file":  "operadora-21.png"
+                      },
+                      {
+                          "name":  "GOLDEN CROSS",
+                          "status":  "imported",
+                          "file":  "operadora-38.png"
+                      },
+                      {
+                          "name":  "HAPVIDA",
+                          "status":  "imported",
+                          "file":  "operadora-22.png"
+                      },
+                      {
+                          "name":  "HOSPITAL NAVAL DE SALVADOR",
+                          "status":  "imported",
+                          "file":  "operadora-15.png"
+                      },
+                      {
+                          "name":  "MEDISERVICE",
+                          "status":  "imported",
+                          "file":  "operadora-24.png"
+                      },
+                      {
+                          "name":  "NORDESTE SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-34.png"
+                      },
+                      {
+                          "name":  "NOTREDAME",
+                          "status":  "imported",
+                          "file":  "operadora-25.png"
+                      },
+                      {
+                          "name":  "PACOTE SUL AMERICA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PAME",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PARTICULAR KIVID",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PETROBRAS",
+                          "status":  "imported",
+                          "file":  "operadora-27.png"
+                      },
+                      {
+                          "name":  "PETROBRAS DISTRIBUIDORA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PETROBRAS JURIDICA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PLANO DE SAÚDE HOSPITALAR",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PLANSERV",
+                          "status":  "imported",
+                          "file":  "operadora-19.png"
+                      },
+                      {
+                          "name":  "POSTAL SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-10.jpg"
+                      },
+                      {
+                          "name":  "PREVCLUB",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PRO SOCIAL",
+                          "status":  "imported",
+                          "file":  "operadora-23.jpg"
+                      },
+                      {
+                          "name":  "PROASA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "PROMEDICA",
+                          "status":  "imported",
+                          "file":  "operadora-29.jpg"
+                      },
+                      {
+                          "name":  "PROMEDICA EMBASA",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "SAUDE CAIXA",
+                          "status":  "imported",
+                          "file":  "operadora-12.png"
+                      },
+                      {
+                          "name":  "SEGUROS UNIMED",
+                          "status":  "imported",
+                          "file":  "operadora-37.png"
+                      },
+                      {
+                          "name":  "SELECT",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "SERPRO",
+                          "status":  "imported",
+                          "file":  "operadora-30.png"
+                      },
+                      {
+                          "name":  "SESI",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "SULAMERICA",
+                          "status":  "imported",
+                          "file":  "operadora-33.png"
+                      },
+                      {
+                          "name":  "TELOS (EMBRATEL)",
+                          "status":  "imported",
+                          "file":  "operadora-18.png"
+                      },
+                      {
+                          "name":  "TRT",
+                          "status":  "imported",
+                          "file":  "operadora-35.png"
+                      },
+                      {
+                          "name":  "UNAFISCO SAUDE",
+                          "status":  "imported",
+                          "file":  "operadora-32.png"
+                      },
+                      {
+                          "name":  "ÚNICO SÁUDE",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "UNIMED NORTE NORDESTE",
+                          "status":  "no_logo"
+                      },
+                      {
+                          "name":  "VITALMED",
+                          "status":  "no_logo"
+                      }
+                  ]
+}
