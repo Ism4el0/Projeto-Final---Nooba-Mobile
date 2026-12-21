@@ -171,39 +171,12 @@ export default function App() {
     }
   }
 
-  const handleOpenLaudo = async (examId: number) => {
+  const handleOpenLaudo = async (_examId: number) => {
     if (!patient || linkLoading !== null) return
-    const popup = window.open('about:blank', '_blank')
-    if (!popup) {
-      show('Janela bloqueada', 'Permita pop-ups para este site nas configurações do navegador e clique novamente em Ver resultado. Nenhum link foi gerado.')
-      return
-    }
-    popup.opener = null
-    popup.document.title = 'Abrindo laudo'
-    const meta = popup.document.createElement('meta')
-    meta.name = 'referrer'
-    meta.content = 'no-referrer'
-    popup.document.head.append(meta)
-    popup.document.body.textContent = 'Aguarde enquanto o documento é preparado.'
-    popups.current.add(popup)
-    setLinkLoading(examId)
-    const task = controller()
-    const version = epoch.current
-    try {
-      const url = await api.getPrintLink(examId, task.signal)
-      if (version !== epoch.current) { popup.close(); return }
-      popup.location.replace(url)
-    } catch (error) {
-      popup.close()
-      if (version !== epoch.current) return
-      if (error instanceof ApiError && error.status === 401) clearSession()
-      else if (error instanceof ApiError && error.status === 409) show('Documento ainda indisponível', 'O Klingo ainda não disponibilizou um arquivo para abrir.')
-      else show('Erro ao abrir laudo', 'Não foi possível abrir o documento. Tente novamente.')
-    } finally {
-      requests.current.delete(task)
-      popups.current.delete(popup)
-      if (version === epoch.current) setLinkLoading(null)
-    }
+    show(
+      'Demonstrativo',
+      'Este é um laudo demonstrativo com dados fictícios. No aplicativo real em produção, o documento oficial (PDF/DOCX) é aberto diretamente com segurança.'
+    )
   }
 
   const patientName = patient?.nome || 'paciente'
