@@ -104,17 +104,6 @@ public class NoobaDbContext(DbContextOptions<NoobaDbContext> options) : DbContex
                 }
             );
 
-            db.Agendamentos.Add(new Agendamento
-            {
-                PacienteId = paciente.Id,
-                Especialidade = "Otorrinolaringologia",
-                Unidade = "Iguatemi",
-                Profissional = "Dr. Carlos Mendes (CRM-BA 00000)",
-                DataConsulta = "2026-12-22",
-                HoraConsulta = "09:30",
-                Status = "Confirmado"
-            });
-
             db.AvaliacoesNps.Add(new AvaliacaoNps
             {
                 PacienteId = paciente.Id,
@@ -122,6 +111,76 @@ public class NoobaDbContext(DbContextOptions<NoobaDbContext> options) : DbContex
                 Unidade = "Iguatemi",
                 Comentario = "Atendimento ágil e acolhedor."
             });
+        }
+
+        var pacienteDemo = await db.Pacientes.OrderBy(p => p.Id).FirstOrDefaultAsync();
+        if (pacienteDemo is not null && await db.Agendamentos.CountAsync() < 5)
+        {
+            var agendasFicticias = new[]
+            {
+                new Agendamento
+                {
+                    PacienteId = pacienteDemo.Id,
+                    Especialidade = "Otorrinolaringologia",
+                    Unidade = "Iguatemi",
+                    Profissional = "Dr. Carlos Mendes (CRM-BA 00000)",
+                    DataConsulta = "2026-12-22",
+                    HoraConsulta = "09:30",
+                    Status = "Confirmado"
+                },
+                new Agendamento
+                {
+                    PacienteId = pacienteDemo.Id,
+                    Especialidade = "Fonoaudiologia — Audiometria",
+                    Unidade = "Alphaville",
+                    Profissional = "Dra. Ana Paula Souza (CRFa-BA 00001)",
+                    DataConsulta = "2026-12-24",
+                    HoraConsulta = "10:15",
+                    Status = "Agendado"
+                },
+                new Agendamento
+                {
+                    PacienteId = pacienteDemo.Id,
+                    Especialidade = "Otorrinolaringologia — Retorno",
+                    Unidade = "Litoral",
+                    Profissional = "Dra. Mariana Costa (CRM-BA 00002)",
+                    DataConsulta = "2026-12-28",
+                    HoraConsulta = "14:00",
+                    Status = "Confirmado"
+                },
+                new Agendamento
+                {
+                    PacienteId = pacienteDemo.Id,
+                    Especialidade = "Cirurgia de Cabeça e Pescoço",
+                    Unidade = "Iguatemi",
+                    Profissional = "Dr. Ricardo Almeida (CRM-BA 00003)",
+                    DataConsulta = "2026-12-30",
+                    HoraConsulta = "16:30",
+                    Status = "Agendado"
+                },
+                new Agendamento
+                {
+                    PacienteId = pacienteDemo.Id,
+                    Especialidade = "Otorrinolaringologia — Exame Videolaringoscopia",
+                    Unidade = "Alphaville",
+                    Profissional = "Dr. Carlos Mendes (CRM-BA 00000)",
+                    DataConsulta = "2026-12-12",
+                    HoraConsulta = "08:45",
+                    Status = "Realizado"
+                }
+            };
+
+            foreach (var agenda in agendasFicticias)
+            {
+                var existe = await db.Agendamentos.AnyAsync(a =>
+                    a.PacienteId == agenda.PacienteId &&
+                    a.DataConsulta == agenda.DataConsulta &&
+                    a.HoraConsulta == agenda.HoraConsulta);
+                if (!existe)
+                {
+                    db.Agendamentos.Add(agenda);
+                }
+            }
         }
 
         if (!await db.PreparosExames.AnyAsync())
