@@ -2,7 +2,7 @@
 
 Aplicação web/mobile do **NOOBA (Núcleo de Otorrino da Bahia)** composta por uma **API REST em ASP.NET Core (.NET 10)** com **Entity Framework Core** (PostgreSQL em produção / SQLite em desenvolvimento), documentação interativa via **Swagger** e **Frontend PWA em React + TypeScript + Vite** com o redesign UX/UI da marca.
 
-> **Aviso de privacidade:** Este repositório utiliza exclusivamente dados fictícios de demonstração. Nenhuma credencial, token ou dado real de paciente está incluído.
+> **Aviso de privacidade e escopo do repositório:** Este repositório público é um **esboço acadêmico / versão demonstrativa** do aplicativo, utilizando exclusivamente dados fictícios de demonstração. O aplicativo real em produção é mantido e executado em um **repositório privado separado**, pois integra-se diretamente aos endpoints e APIs internas do sistema da clínica e trata informações sensíveis (incluindo resultados de exames de pacientes atendidos), em conformidade com a LGPD e as políticas de segurança da informação da clínica. Nenhuma credencial, token ou dado real de paciente está incluído neste repositório.
 
 ---
 
