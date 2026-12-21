@@ -13,6 +13,11 @@ Aplicação web/mobile do **NOOBA (Núcleo de Otorrino da Bahia)** composta por 
 - **Documentação interativa (Swagger):** `https://nooba-mobile-api.onrender.com/swagger`
 - **Healthcheck (API + PostgreSQL Supabase):** `https://nooba-mobile-api.onrender.com/api/health`
 
+### Credenciais de Demonstração (Dados Fictícios)
+Para testar o aplicativo web em `https://nooba-mobile-frontend.vercel.app`:
+- **Login:** `demo`
+- **Senha:** `teste`
+
 ---
 
 ## Tecnologias Utilizadas
