@@ -198,18 +198,19 @@ public class PortalCompatController(NoobaDbContext db) : ControllerBase
 {
     private const string SessionCookie = "nooba_demo_session";
 
-    /// <summary>Autentica paciente de demonstração cadastrado no banco (ex.: login demo.nooba).</summary>
+    /// <summary>Autentica paciente de demonstração cadastrado no banco (login: demo / senha: teste).</summary>
     [HttpPost("auth/login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest input)
     {
         var login = input.Login?.Trim();
-        if (string.IsNullOrWhiteSpace(login))
-            return BadRequest(new { error = "Informe o login." });
+        var senha = input.Senha;
+        if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(senha))
+            return BadRequest(new { error = "Informe login e senha." });
 
-        var paciente = await db.Pacientes.AsNoTracking()
-            .FirstOrDefaultAsync(p => p.Login.ToLower() == login.ToLower())
-            ?? await db.Pacientes.AsNoTracking().OrderBy(p => p.Id).FirstOrDefaultAsync();
+        if (!string.Equals(login, "demo", StringComparison.OrdinalIgnoreCase) || senha != "teste")
+            return Unauthorized(new { error = "Credenciais inválidas." });
 
+        var paciente = await db.Pacientes.AsNoTracking().OrderBy(p => p.Id).FirstOrDefaultAsync();
         if (paciente is null)
             return Unauthorized(new { error = "Nenhum paciente de demonstração cadastrado." });
 
