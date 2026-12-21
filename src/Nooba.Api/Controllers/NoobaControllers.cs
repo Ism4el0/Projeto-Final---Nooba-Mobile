@@ -291,6 +291,60 @@ public class PortalCompatController(NoobaDbContext db) : ControllerBase
         return Ok(new { url = "https://nooba-mobile-frontend.vercel.app/laudo-demonstracao.pdf" });
     }
 
+    /// <summary>Catálogo de especialidades de demonstração para agendamento.</summary>
+    [HttpGet("scheduling/especialidades")]
+    public IActionResult SchedulingSpecialties() => Ok(new
+    {
+        status = "active",
+        specialties = new[]
+        {
+            new { key = "otorrino", name = "Otorrinolaringologia", status = "active" },
+            new { key = "cabeca-pescoco", name = "Cabeça e Pescoço", status = "active" }
+        }
+    });
+
+    /// <summary>Lista profissionais fictícios de demonstração para agendamento.</summary>
+    [HttpGet("scheduling/profissionais")]
+    public IActionResult SchedulingDoctors([FromQuery] string especialidade = "otorrino") => Ok(new
+    {
+        especialidade,
+        procedimento = new { id = 1123, nome = "CONSULTA OTORRINOLARINGOLOGIA" },
+        plano = new { id = 1, nome = "Plano Padrão", operadora = "Planserv" },
+        profissionais = new[]
+        {
+            new { id = 1, nome = "Dr. Carlos Mendes (Demo)", crm = "00000" },
+            new { id = 2, nome = "Dra. Ana Paula Souza (Demo)", crm = "00001" },
+            new { id = 3, nome = "Dra. Mariana Costa (Demo)", crm = "00002" },
+            new { id = 4, nome = "Dr. Ricardo Almeida (Demo)", crm = "00003" }
+        }
+    });
+
+    /// <summary>Lista horários disponíveis fictícios para demonstração.</summary>
+    [HttpGet("scheduling/disponibilidade")]
+    public IActionResult SchedulingAvailability(
+        [FromQuery] string especialidade = "otorrino",
+        [FromQuery] string? inicio = null,
+        [FromQuery] string? fim = null,
+        [FromQuery] int? profissionalId = null)
+    {
+        var dataBase = string.IsNullOrWhiteSpace(inicio) ? DateTime.UtcNow.ToString("yyyy-MM-dd") : inicio;
+        var slots = new[]
+        {
+            new { id_agenda = 101, data = dataBase, hora = "09:00", medicoId = 1, medicoNome = "Dr. Carlos Mendes (Demo)", localNome = "NOOBA Iguatemi", procedimentoNome = "CONSULTA OTORRINOLARINGOLOGIA" },
+            new { id_agenda = 102, data = dataBase, hora = "10:30", medicoId = 2, medicoNome = "Dra. Ana Paula Souza (Demo)", localNome = "NOOBA Alphaville", procedimentoNome = "CONSULTA OTORRINOLARINGOLOGIA" },
+            new { id_agenda = 103, data = dataBase, hora = "14:00", medicoId = 3, medicoNome = "Dra. Mariana Costa (Demo)", localNome = "NOOBA Litoral", procedimentoNome = "CONSULTA OTORRINOLARINGOLOGIA" },
+            new { id_agenda = 104, data = dataBase, hora = "16:30", medicoId = 4, medicoNome = "Dr. Ricardo Almeida (Demo)", localNome = "NOOBA Iguatemi", procedimentoNome = "CONSULTA OTORRINOLARINGOLOGIA" }
+        };
+        var filtrados = profissionalId.HasValue ? slots.Where(s => s.medicoId == profissionalId.Value).ToArray() : slots;
+        return Ok(new
+        {
+            especialidade,
+            inicio = dataBase,
+            fim = string.IsNullOrWhiteSpace(fim) ? dataBase : fim,
+            slots = filtrados
+        });
+    }
+
     private static object MapPatient(Paciente p) => new
     {
         id = p.Id,
